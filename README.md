@@ -7,11 +7,9 @@ How are you?
 
 <br/>
 
-[![trophy](https://github-profile-trophy.vercel.app/?username=jiyeonmolloy&title=Commit,PullRequest)](https://github.com/ryo-ma/github-profile-trophy)
-
 <div>
-  <img height="150" align="left" src="https://github-readme-stats.vercel.app/api?username=jiyeonmolloy&count_private=true&hide=stars&include_all_commits=true&show_icons=true&theme=radical" />
-  <img height="150" src="https://github-readme-stats.vercel.app/api/top-langs/?username=jiyeonmolloy&count_private=true&layout=compact&theme=radical" />
+  <img height="170" align="left" src="https://raw.githubusercontent.com/jiyeonmolloy/jiyeonmolloy/readme-stats/stats.svg" />
+  <img src="https://raw.githubusercontent.com/jiyeonmolloy/jiyeonmolloy/readme-stats/top-langs.svg" />
 </div>
 
 
