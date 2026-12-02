@@ -1,0 +1,54 @@
+name: readme-stats
+run-name: readme-stats by @${{ github.actor }}
+
+on:
+  schedule:
+    - cron: "0 0 * * 0" # weekly, Sunday 00:00 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+env:
+  CARD_STYLE: theme=dark&hide_border=true&disable_animations=true
+  LANGS_COUNT: 6
+  LANGS_WEIGHT: size_weight=0.5&count_weight=0
+  HIDDEN_LANGS: >-
+    HTML,CSS,SCSS,Sass,Less,
+    Shell,PowerShell,Batchfile,
+    Dockerfile,Makefile,CMake,Starlark,Nix,HCL,
+    Jupyter Notebook,TeX,
+    Nunjucks,Handlebars,EJS,Pug,
+    ShaderLab,HLSL,GLSL,TSQL,PLpgSQL
+
+jobs:
+  generate:
+    runs-on: ubuntu-slim
+    permissions:
+      contents: write
+    steps:
+      - name: Generate stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&count_private=true&include_all_commits=true&show_icons=true&${{ env.CARD_STYLE }}
+          path: readme-stats/stats.svg
+          token: ${{ secrets.README_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate top languages card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&hide=${{ env.HIDDEN_LANGS }}&langs_count=${{ env.LANGS_COUNT }}&${{ env.LANGS_WEIGHT }}&${{ env.CARD_STYLE }}
+          path: readme-stats/top-langs.svg
+          token: ${{ secrets.README_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Publish cards to the readme-stats branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          publish_branch: readme-stats
+          publish_dir: ./readme-stats
+          github_token: ${{ secrets.GITHUB_TOKEN }}
